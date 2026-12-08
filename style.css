@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #0f1220; color: #eef1ff; }
+header { text-align: center; padding: 28px 16px 4px; }
+header h1 { margin: 0; font-size: 2.2rem; }
+.tagline { color: #aab3d6; max-width: 640px; margin: 8px auto 0; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.panel { background: #171b31; border: 1px solid #262c4d; border-radius: 14px; padding: 16px; }
+.mode-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #333c6b; background: #10142a; color: #cdd6ff; cursor: pointer; font-size: 1rem; }
+.tab.active { background: #2b3a8f; color: #fff; }
+#pad { display: block; margin: 0 auto; background: #fff; border-radius: 10px; touch-action: none; cursor: crosshair; max-width: 100%; height: auto; }
+.video-wrap { position: relative; width: 420px; max-width: 100%; margin: 0 auto; }
+#cam { width: 100%; border-radius: 10px; transform: scaleX(-1); background: #000; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hint { color: #93a0cc; font-size: .92rem; text-align: center; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+button { padding: 10px 16px; border-radius: 10px; border: 1px solid #333c6b; background: #1d2342; color: #eef1ff; cursor: pointer; font-size: 1rem; }
+button:hover { background: #28305a; }
+button.primary { background: #3b5bff; border-color: #3b5bff; color: #fff; }
+button.primary:hover { background: #2f4de0; }
+#candidates { display: flex; gap: 10px; justify-content: center; margin-top: 14px; min-height: 64px; }
+.cand { text-align: center; padding: 8px 14px; border-radius: 12px; border: 2px solid #333c6b; background: #10142a; cursor: pointer; min-width: 74px; }
+.cand.top { border-color: #3b5bff; background: #1a2450; }
+.cand .ch { font-size: 1.7rem; font-weight: 700; display: block; }
+.cand .conf { font-size: .8rem; color: #93a0cc; }
+.examples { text-align: center; margin-top: 12px; color: #93a0cc; }
+.examples button { padding: 6px 12px; margin-left: 4px; }
+.message { min-height: 56px; font-size: 1.6rem; letter-spacing: .06em; background: #10142a; border: 1px dashed #333c6b; border-radius: 10px; padding: 10px 14px; word-break: break-all; }
+.message:empty::before { content: "Your recognized characters will appear here…"; color: #5d6890; font-size: 1rem; letter-spacing: 0; }
+.info h2 { margin-top: 4px; }
+.info li { margin-bottom: 6px; color: #c6cdf2; }
+.credits { color: #7782ab; font-size: .85rem; }
+.status { color: #8fd0ff; text-align: center; }
+.hidden { display: none; }

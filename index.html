@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirScribe — Write in the air. Be understood.</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+</head>
+<body>
+<header>
+  <h1>✍️ AirScribe</h1>
+  <p class="tagline">Write in the air — or on the canvas — and let on-device AI turn your handwriting into text and speech. Nothing leaves your browser.</p>
+</header>
+
+<main>
+  <section class="panel" id="write-panel">
+    <div class="mode-tabs">
+      <button id="tab-canvas" class="tab active">✏️ Canvas mode</button>
+      <button id="tab-air" class="tab">🤚 Air-write mode (webcam)</button>
+    </div>
+
+    <div id="canvas-mode">
+      <canvas id="pad" width="420" height="420"></canvas>
+      <p class="hint">Draw ONE letter or digit, then press Recognize (or just stop drawing — it recognizes automatically).</p>
+    </div>
+
+    <div id="air-mode" class="hidden">
+      <div class="video-wrap">
+        <video id="cam" playsinline></video>
+        <canvas id="overlay" width="420" height="420"></canvas>
+      </div>
+      <p class="hint">Hold your hand up. <b>Pinch</b> thumb + index finger together = pen down. Move to write one character, then open your hand to recognize.</p>
+      <button id="start-cam">Start camera</button>
+      <p id="cam-status" class="status"></p>
+    </div>
+
+    <div class="controls">
+      <button id="recognize" class="primary">Recognize</button>
+      <button id="clear-pad">Clear</button>
+    </div>
+
+    <div id="candidates" aria-live="polite"></div>
+
+    <div class="examples">
+      <span>Try an example:</span>
+      <button data-example="H">H</button>
+      <button data-example="i">i</button>
+      <button data-example="5">5</button>
+      <button data-example="a">a</button>
+    </div>
+  </section>
+
+  <section class="panel" id="message-panel">
+    <h2>Your message</h2>
+    <div id="message" class="message" aria-live="polite"></div>
+    <div class="controls">
+      <button id="space">␣ Space</button>
+      <button id="backspace">⌫ Delete</button>
+      <button id="clear-msg">Clear all</button>
+      <button id="speak" class="primary">🔊 Speak it</button>
+    </div>
+    <p class="hint">Tip: tap a candidate above to add it. The top candidate is added automatically when you start the next character.</p>
+  </section>
+
+  <section class="panel info">
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Hand tracking (air mode):</b> MediaPipe Hands finds 21 hand landmarks in each webcam frame; a pinch gesture acts as the pen.</li>
+      <li><b>Handwriting recognition:</b> a compact CNN (3 conv blocks, ~120k parameters) that I trained on the EMNIST Balanced dataset (131k handwritten characters, 47 classes: digits + letters). It runs 100% locally in your browser via ONNX Runtime Web — no server, no uploads.</li>
+      <li><b>Speech:</b> your device's built-in speech synthesis reads the message aloud.</li>
+    </ul>
+    <h2>Known limitations (tested, honestly reported)</h2>
+    <ul id="limitations">
+      <li>Similar shapes get confused — the model's most common test-set mix-ups are listed in the project write-up (e.g. O/0, I/l, S/5). That's why every recognition shows the top-3 candidates to pick from.</li>
+      <li>One character at a time; cursive/joined writing is not supported.</li>
+      <li>Air mode needs decent lighting and a plain background for reliable hand tracking.</li>
+      <li>Tested in desktop Chrome. Mobile browsers may load the model more slowly.</li>
+    </ul>
+    <p class="credits">Built for the AI OpenBuild hackathon (Devpost). Model: custom CNN trained on EMNIST (Cohen et al., 2017). Hand tracking: MediaPipe Hands. Inference: ONNX Runtime Web. All AI assistance used during development is disclosed in the project README.</p>
+    <p id="model-status" class="status">Loading AI model…</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
